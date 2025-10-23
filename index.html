@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Q.U.I.Z</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <h1>Q.U.I.Z</h1>
+  </header>
+
+  <main>
+    <!-- TELA INICIAL -->
+    <section class="card" id="screen-start">
+      <h2>Instruções</h2>
+      <ol class="lead">
+        <li>Mínimo de 15 questões de múltipla escolha (4 alternativas, 1 correta).</li>
+        <li>Avance somente após escolher uma alternativa.</li>
+        <li>Ao final, o sistema calculará acertos, erros e percentual.</li>
+      </ol>
+
+      <div class="field">
+        <label for="username"><strong>Seu nome:</strong></label>
+        <input type="text" id="username" placeholder="Digite seu nome completo" autocomplete="name">
+      </div>
+      <div id="nameError" class="error" style="display:none;">Digite seu nome para iniciar.</div>
+
+      <div class="actions">
+        <button type="button" id="btnStart">Iniciar o quiz!</button>
+      </div>
+    </section>
+
+    <!-- TELA QUIZ -->
+    <section class="card hidden" id="screen-quiz" aria-live="polite">
+      <div class="progress">
+        <span id="counter">Pergunta 1 de 15</span>
+        <div class="bar"><i id="barFill" style="right:100%"></i></div>
+        <span id="scoreMini">0 acertos</span>
+      </div>
+
+      <div class="question" id="questionText">…</div>
+      <div class="options" id="options"></div>
+
+      <div class="actions">
+        <button type="button" class="secondary" id="btnBack">Voltar</button>
+        <button type="button" id="btnNext" disabled>Próxima</button>
+      </div>
+    </section>
+
+    <!-- TELA RESULTADO -->
+    <section class="card hidden" id="screen-result">
+      <h2>Resultado</h2>
+      <p class="lead" id="ownerLine">Resultado de: —</p>
+
+      <div class="result-grid">
+        <div class="kpi"><div>Acertos</div><div id="kpiHits" class="big">0</div></div>
+        <div class="kpi"><div>Erros</div><div id="kpiMiss" class="big">0</div></div>
+        <div class="kpi"><div>Aproveitamento</div><div id="kpiPct" class="big">0%</div></div>
+      </div>
+
+      <div class="msg" id="performanceMsg">—</div>
+
+      <canvas id="chart" height="140" style="margin-top:14px"></canvas>
+
+      <div class="actions">
+        <button type="button" id="btnRetry">Refazer</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./script.js"></script>
+
+</body>
+</html>
